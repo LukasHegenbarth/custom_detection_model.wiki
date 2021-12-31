@@ -22,3 +22,11 @@ python3 <path-to-object-detection-api>/models/research/object_detection/dataset_
 
 
 num_shards: creates n tfrecord files for the input dataset, this makes it easier to handle. The tfrecord files should have 100-200MB
+
+NOTE: If you set num_shards to more than 1024 you will probably get the error "too many files opened". This is due to Ubuntus soft limit of 1024 open files at the same time. You can change this value temporarily by typing:
+
+```
+ulimit -n 4096
+```
+
+This will change the max limit of open files to 4096 for the session in this terminal
